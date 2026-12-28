@@ -1,0 +1,7 @@
+/* Additions only; reuses the theme variables in style.css */
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 24px 0; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 32px; gap: 10px; align-items: center; margin-top: 10px; font-size: 14px; }
+.bar-track { background: var(--mint); border-radius: 8px; height: 10px; overflow: hidden; }
+.bar-fill { background: var(--teal); height: 100%; }
+.insight-grid + .dashboard-panel, #backup-panel { margin-top: 24px; }
+#call-next { margin: 12px 0; }

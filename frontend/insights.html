@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Insights | SecureCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/session-timeout.js" defer></script>
+  <script src="js/insights.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">
+        <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M12 3l7 3v5c0 4.97-3.05 9.15-7 10.5C8.05 20.15 5 15.97 5 11V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/>
+        </svg>
+      </span>
+      SecureCare
+    </a>
+    <nav class="navlinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="patients.html">Patients</a>
+      <a class="active" href="insights.html">Smart Insights</a>
+      <a href="intake.html">Health Intake</a>
+    </nav>
+    <button class="btn btn-outline" onclick="logoutUser()">Sign Out</button>
+  </div>
+</header>
+
+<main class="container page-content">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">SMART OPERATIONS</span>
+      <h1>Smart Insights</h1>
+      <p class="muted" id="insights-message">Loading records...</p>
+    </div>
+    <button class="btn btn-primary" id="insights-refresh">↻ Refresh</button>
+  </section>
+
+  <section class="panel dashboard-panel">
+    <h2>Smart Triage Queue</h2>
+    <p class="muted">Waiting patients ranked by severity, symptoms, age and waiting time. This is a queue aid, not a medical diagnosis.</p>
+    <button class="btn btn-primary" id="call-next">Call Next Patient</button>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th>Patient</th><th>Score</th><th>Why</th><th>Waiting</th></tr></thead>
+        <tbody id="queue-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="insight-grid">
+    <section class="panel"><h2>Common Symptoms</h2><div id="chart-symptoms"></div></section>
+    <section class="panel"><h2>Age Groups</h2><div id="chart-ages"></div></section>
+    <section class="panel"><h2>Severity</h2><div id="chart-severity"></div></section>
+    <section class="panel"><h2>Registrations (Last 7 Days)</h2><div id="chart-days"></div></section>
+  </div>
+
+  <section class="panel dashboard-panel">
+    <h2>Repeat Visitors and Possible Duplicates</h2>
+    <p class="muted">Records that share the same phone number.</p>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Phone</th><th>Visits</th><th>Visit History</th></tr></thead>
+        <tbody id="repeat-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel dashboard-panel hidden" id="backup-panel">
+    <h2>Encrypted Backup</h2>
+    <p class="muted">AES-256-GCM encryption. The password is never stored, so a lost password means the backup cannot be opened.</p>
+    <div class="filter-row">
+      <input type="password" id="backup-password" placeholder="Password (min 10 characters)" autocomplete="new-password">
+      <button class="btn btn-primary" id="backup-download">Download Backup</button>
+    </div>
+    <label for="backup-file">Verify a backup file (uses the password above)</label>
+    <input type="file" id="backup-file" accept=".json">
+    <p class="muted" id="backup-message"></p>
+  </section>
+</main>
+<footer class="footer">© 2026 SecureCare · Community Health Camp Portal</footer>
+</body>
+</html>

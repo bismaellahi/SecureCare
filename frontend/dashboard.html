@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SecureCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/session-timeout.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-mark">
+        <svg width="22" height="22" fill="none" stroke="white"
+          stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3l7 3v5c0 4.97-3.05 9.15-7 10.5C8.05 20.15 5 15.97 5 11V6l7-3z"/>
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9.5 12.2l1.8 1.8 3.5-3.8"/>
+        </svg>
+      </span>
+    </a>
+
+    <nav class="navlinks">
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="patients.html">Patients</a>
+      <a href="insights.html">Smart Insights</a>
+      <a href="intake.html">Health Intake</a>
+    </nav>
+
+    <button class="btn btn-outline" onclick="logoutUser()">
+      Sign Out
+    </button>
+  </div>
+</header>
+
+<main class="container page-content">
+
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">STAFF PORTAL</span>
+      <h1>Dashboard</h1>
+      <p class="muted">Welcome to your SecureCare camp management portal.</p>
+    </div>
+    <a href="patients.html" class="btn btn-primary">View Patient Records →</a>
+  </section>
+
+  <!-- Dashboard Statistics -->
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Total Patients</span>
+      <h2 id="total-patients">0</h2>
+      <p>Registered patient records</p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">Pending Reviews</span>
+      <h2 id="pending-patients">0</h2>
+      <p>Waiting for staff review</p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">High Priority</span>
+      <h2 id="high-patients">0</h2>
+      <p>High-severity records</p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">Completed</span>
+      <h2 id="completed-patients">0</h2>
+      <p>Completed patient visits</p>
+    </article>
+  </section>
+
+  <!-- Recent Patient Records -->
+  <section class="panel dashboard-panel">
+    <div class="section-heading">
+      <div>
+        <h2>Recent Patient Records</h2>
+        <p class="muted">Latest registrations at the health camp.</p>
+      </div>
+      <a href="patients.html" class="text-button">View All →</a>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Patient</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="recent-patients">
+          <tr>
+            <td colspan="5">Loading patient records...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Security Audit Logs -->
+  <section class="panel dashboard-panel hidden" id="security-audit">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">SECURITY MONITORING</span>
+        <h2>Security Audit Logs</h2>
+        <p class="muted">Monitor staff activities and security events.</p>
+      </div>
+
+      <button class="btn btn-outline" id="refresh-audit" type="button">
+        ↻ Refresh Logs
+      </button>
+    </div>
+
+    <p id="audit-message" class="muted">Loading security logs...</p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Staff Email</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody id="audit-logs-body">
+          <tr>
+            <td colspan="4">Loading security logs...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Failed Login Attempts -->
+  <section class="panel dashboard-panel hidden" id="failed-login-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">SECURITY MONITORING</span>
+        <h2>Failed Login Attempts</h2>
+        <p class="muted">Monitor unsuccessful staff login attempts.</p>
+      </div>
+
+      <button class="btn btn-outline" id="refresh-failed-logins" type="button">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <p id="failed-login-message" class="muted">
+      Loading failed login attempts...
+    </p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Email Address</th>
+            <th>Reason</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody id="failed-login-body">
+          <tr>
+            <td colspan="3">Loading records...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Security Alerts -->
+  <section class="panel dashboard-panel hidden" id="security-alerts">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">THREAT DETECTION</span>
+        <h2>Security Alerts</h2>
+        <p class="muted">Detect repeated unsuccessful login attempts.</p>
+      </div>
+
+      <button class="btn btn-outline" id="refresh-alerts" type="button">
+        ↻ Refresh Alerts
+      </button>
+    </div>
+
+    <p id="security-alert-message" class="muted">
+      Checking suspicious activity...
+    </p>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Email Address</th>
+            <th>Failed Attempts</th>
+            <th>Alert</th>
+          </tr>
+        </thead>
+        <tbody id="security-alert-body">
+          <tr>
+            <td colspan="3">Checking activity...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2026 SecureCare · Community Health Camp Portal
+</footer>
+
+</body>
+</html>

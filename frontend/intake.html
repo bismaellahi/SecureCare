@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Intake | SecureCare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/intake.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+  <svg width="22" height="22" fill="none" stroke="white"
+       stroke-width="2.2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 3l7 3v5c0 4.97-3.05 9.15-7 10.5C8.05 20.15 5 15.97 5 11V6l7-3z"/>
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M9.5 12.2l1.8 1.8 3.5-3.8"/>
+  </svg>
+</span>
+    </a>
+    <a href="index.html" class="btn btn-outline">← Home</a>
+  </div>
+</header>
+
+<main class="container page-content">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">COMMUNITY HEALTH CAMP</span>
+      <h1>Patient Health Intake</h1>
+      <p class="muted">Please provide your details to register for a health camp visit.</p>
+    </div>
+  </section>
+
+  <section class="panel form-panel">
+    <form id="intake-form">
+
+      <h2>Personal Information</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="full-name">Full Name *</label>
+          <input id="full-name" type="text" placeholder="Enter full name" required>
+        </div>
+
+        <div>
+          <label for="age">Age *</label>
+          <input id="age" type="number" min="1" max="120" placeholder="Enter age" required>
+        </div>
+
+        <div>
+          <label for="gender">Gender *</label>
+          <select id="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="phone">Phone Number *</label>
+          <input id="phone" type="tel" placeholder="Enter phone number" required>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Health Information</h2>
+
+      <label>Symptoms * (Select all that apply)</label>
+
+      <div class="checkbox-grid">
+        <label><input type="checkbox" name="symptoms" value="Fever"> Fever</label>
+        <label><input type="checkbox" name="symptoms" value="Headache"> Headache</label>
+        <label><input type="checkbox" name="symptoms" value="Cough"> Cough</label>
+        <label><input type="checkbox" name="symptoms" value="Body Pain"> Body Pain</label>
+        <label><input type="checkbox" name="symptoms" value="Weakness"> Weakness</label>
+        <label><input type="checkbox" name="symptoms" value="Breathing Difficulty"> Breathing Difficulty</label>
+        <label><input type="checkbox" name="symptoms" value="Stomach Pain"> Stomach Pain</label>
+        <label><input type="checkbox" name="symptoms" value="Other"> Other</label>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="duration">How long have you had these symptoms?</label>
+          <select id="duration" required>
+  <option value="">Select duration</option>
+  <option value="Less than 24 hours">Less than 24 hours</option>
+  <option value="1–3 days">1–3 days</option>
+  <option value="4–7 days">4–7 days</option>
+  <option value="More than 1 week">More than 1 week</option>
+</select>
+        </div>
+
+        <div>
+          <label for="severity">Severity *</label>
+          <select id="severity" required>
+            <option value="">Select severity</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" rows="4" placeholder="Describe any additional health concerns..."></textarea>
+
+      <div id="intake-error" class="error-message hidden"></div>
+      <div id="intake-success" class="success-message hidden"></div>
+
+      <button id="intake-button" type="submit" class="btn btn-primary full-width">
+        Submit Health Intake →
+      </button>
+
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 SecureCare · Community Health Camp Portal
+</footer>
+
+</body>
+</html>
